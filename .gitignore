@@ -1,0 +1,17 @@
+.lake/
+*.ilean
+*.olean
+*.olean.*
+__pycache__/
+.venv/
+tmp/
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+*.bib
+.DS_Store
+Thumbs.db
+/check.ps1
+/Explore*.lean

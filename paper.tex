@@ -1,0 +1,201 @@
+% Based on apstemplate.tex in REVTeX 4.2. Independent research note.
+\documentclass[aps,prl,reprint,floatfix,groupedaddress,amsmath,amssymb]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{capt-of}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ds}{\displaystyle}
+\begin{document}
+\title{Daykin's logarithmic Shapiro inequality and bounds on the critical power}
+\author{Research note}
+\noaffiliation
+\date{14 December 2026}
+\begin{abstract}
+For the normalized Shapiro ratios $r_i=2x_i/(x_{i+1}+x_{i+2})$ we prove Daykin's 1971 conjecture (10) with a remainder equal to one third of the sum of squared relative differences between neighbors. We also show that $\sum_i r_i^p\ge n$ with a positive stability term for every real $p\ge13/12$. For $p\ge1$ the smallest universal exponent lies between $(\log(3/2)+1/3)/\log 2$ and $13/12$. A cycle with 64\,004 entries violates the inequality at $17/16$. Two local rational bounds prove sufficiency. A pair of geometric blocks yields the obstruction. Lean checks both arguments and the finite counterexample.
+\end{abstract}
+\maketitle
+
+\textit{Two questions.}---Let $x_0,\ldots,x_{n-1}$ be nonnegative reals, $n\ge1$. Read indices modulo $n$ and suppose $x_i+x_{i+1}>0$ for all $i$. Write
+\begin{align}
+ r_i&=\frac{2x_i}{x_{i+1}+x_{i+2}},\qquad
+ u_i=\frac{x_i-x_{i+1}}{x_i+x_{i+1}},\\
+ \E&=\sum_i u_i^2,\qquad S_p=\sum_i r_i^p.
+\end{align}
+Every sum runs over one period. All logarithms are natural and $0\log0=0$. The quantity $\E$ measures variation on neighboring pairs and is invariant under a common positive rescaling.
+
+Daykin~\cite{daykin} asked in conjecture (10) whether $\sum_i r_i\log r_i\ge0$. On p.~259 he deduced the result for positive entries and $n\le10$ from the corresponding cases of Shapiro's inequality. For all positive $r_i$ the logarithmic sum is $S'_1$. Convexity of $S_p$ as a function of $p$ gives $S'_1\ge S_1-n$, which motivates the question. However, $S_1$ can be smaller than $n$~\cite{drinfeld}. Daykin's neighboring conjecture (11) asks for $S_p\ge n/2$ for positive inputs at every real $p$. We study the larger target $n$ for $p\ge1$.
+
+Diananda~\cite{diananda} discussed the smallest universal power threshold for this target. Godunova and Levin~\cite{gl} had supplied the sufficient condition $p\ge\lambda_0\simeq1.269498$, where $\lambda_0\log\lambda_0=2A_0$ and $1-3A_0=e^{-4A_0}$ with $A_0>0$. The normalization matters in this comparison. Raising $r_i/2$ to a power and requiring the sum to reach $n/2$ corresponds to $S_p\ge 2^{p-1}n$~\cite{ck}.
+
+\textit{Results.}---For every admissible period,
+\begin{align}
+ \sum_i r_i\log r_i&\ge \E/3,\label{eq:L}\\
+ S_p&\ge n+p\E/360\qquad(p\ge13/12).\label{eq:P}
+\end{align}
+Equality at the original targets $0$ and $n$, respectively, holds precisely for positive constant sequences. The conclusion includes isolated zeros. In particular, the sufficient exponent in Eq.~\eqref{eq:P} is about $0.1862$ below the value in Ref.~\cite{gl}.
+
+Define $p_*$ as the infimum over $p\ge1$ for which $S_p\ge n$ holds on every admissible cycle. For $p\ge1$ the bound holds exactly when $p\ge p_*$, and
+\begin{equation}
+ \frac{\log(3/2)+1/3}{\log 2}\le p_*\le \frac{13}{12}.
+ \label{eq:interval}
+\end{equation}
+The endpoints are about $1.065861$ and $1.083333$. We also give an explicit failure at $p=17/16$ below.
+
+\textit{Local certificates.}---Consider three consecutive entries $(a,b,c)$ and let
+\begin{equation}
+ X=a+b,\quad Y=b+c,\quad s=X/Y,\quad r=2a/Y.
+\end{equation}
+Write $u=(a-b)/X$ and $v=(b-c)/Y$. Define
+\begin{align}
+ U(s)&=\frac{(s-1)(s+5)}{2(2s+1)},\\
+ L(t)&=t-1+\frac{3(t-1)^2}{2(t+2)},\\
+ P(t)&=t-1+\frac{(t-1)^2}{14(t+1)}.
+\end{align}
+For $s>0$, the difference $U(s)-\log s$ vanishes at one and has derivative
+\begin{equation}
+ \frac{(s-1)^3}{s(2s+1)^2}.
+\end{equation}
+Hence $U(s)\ge\log s$. The same bound at $s=1/t$ gives $t\log t\ge -tU(1/t)=L(t)$ for $t>0$. At $t=0$ this comparison follows from $L(0)=-1/4$.
+
+For either row in the following array, set $\phi(w)=-w/2+Aw^2+Bw^3$,
+\begin{equation}
+\begin{array}{c|rrrr}
+ F&A&B&m&K\\ \hline
+ L&-5/8&3/16&6&24\\
+ P&-137/720&1/30&720&2520
+\end{array}.\label{eq:parameters}
+\end{equation}
+The main local assertion is
+\begin{equation}
+ F(r)\ge \tfrac32 U(s)+\phi(v)-\phi(u)+\frac{u^2+v^2}{m}.
+ \label{eq:local}
+\end{equation}
+Replacing $U$ by $\log$ preserves the inequality. Over a cycle $\sum_i\log s_i=0$ because $s_i=(x_i+x_{i+1})/(x_{i+1}+x_{i+2})$. The $\phi$ terms cancel as well. This gives
+\begin{equation}
+ \sum_i F(r_i)\ge 2\E/m . \label{eq:common}
+\end{equation}
+In particular the first row gives Eq.~\eqref{eq:L}.
+
+\textit{Proof of the local assertion.}---The correction in Eq.~\eqref{eq:local} has a simple origin. For $b>0$ one has $s=(1+v)/(1-u)$ and $r=s(1+u)$. At $u=v=0$ the linear part of $F(r)-3U(s)/2$ is $(u-v)/2$. The linear term of $\phi$ removes it. The next two coefficients give room to enforce positivity in all six orders of $a,b,c$.
+
+For $F=L$ take $M=a+b+c$, and for $F=P$ take $M=2a+b+c$. Set
+\begin{align}
+ D&=K X^3Y^3 M(2a+3b+c),\\
+ N&=D\big[F(r)-\tfrac32 U(s)-\phi(v)+\phi(u)\nonumber\\
+   &\hspace{36mm}-(u^2+v^2)/m\big]. \label{eq:N}
+\end{align}
+The denominator $D$ is positive. The identities $Y(r+2)=2(a+b+c)$, $Y(r+1)=2a+b+c$ and $Y(2s+1)=2a+3b+c$ show that $N$ is an integer polynomial of degree eight. The normalized coefficients of $N/K$ depend affinely on $A,B,1/m$. We used linear programming to locate feasible coefficients. The following finite check uses only the rational parameters in Eq.~\eqref{eq:parameters}.
+
+In each order assign the sorted entries the values $x,x+y,x+y+z$ with $x,y,z\ge0$. When a coefficient is negative, form two children by substituting
+\begin{equation}
+ {\rm Y}:\ (y,z)\mapsto(y+z,z),\qquad
+ {\rm Z}:\ (y,z)\mapsto(y,y+z).
+\end{equation}
+These children cover the two possible orders of the gaps, including ties. Apply a string of substitutions from left to right to the polynomial. For example YZ applied to a pair of gaps gives $(2y+z,y+z)$.
+
+\medskip
+\noindent\begin{minipage}{\columnwidth}
+\small\captionof{table}{Required subdivisions and least nonzero integer coefficient over the indicated leaves. A dash denotes the initial region. The order lists entries from smallest to largest.}
+\label{tab:cones}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrlr@{}}\hline\hline
+Order & $L$ leaves & min & $P$ leaves & min\\ \hline
+$abc$ & --- &76& --- &7103\\
+$acb$ & --- &3& Y, ZY, ZZ &5\\
+$bac$ &YY, YZ, Z &60& YYY, YYZ, YZ, Z &1989\\
+$bca$ & --- &60& --- &1989\\
+$cab$ &Y, ZY, ZZ &3& Y, ZY, ZZY, ZZZ &15\\
+$cba$ & --- &222& --- &17820\\
+\hline\hline\end{tabular*}
+\end{minipage}
+\medskip
+
+Table~\ref{tab:cones} suffices to repeat the expansion. Collect powers $x^i y^j z^{8-i-j}$ for $0\le i+j\le8$, $i,j\ge0$. The 10 leaves for $L$ and 14 for $P$ have 45 coefficient positions each. All 1080 coefficients are nonnegative. For example, in order $acb$, the coefficient of $z^8$ for $L$ is $N(0,1,0)=3$. Since the leaves cover all nonnegative triples, $N\ge0$. This proves Eq.~\eqref{eq:local} even at $b=0$.
+
+\textit{From the second row to powers.}---For $t\ge0$ put $z=t^{1/12}$. The key comparison is
+\begin{equation}
+ \frac{12}{13}(z^{13}-1)-P(z^{12})
+  =\frac{(z-1)^2 H(z)}{182(z^{12}+1)} ,
+\end{equation}
+where
+\begin{equation}
+ H(z)=\sum_{i=0}^{11}(i+1)z^i+
+ \sum_{i=12}^{23}(27i-453)z^i .
+\end{equation}
+Indeed $H(0)=1$. For $z\ge6/7$ expand $H(6/7+w)$ in $w\ge0$. For $0<z\le6/7$ expand $(7+w)^{23}H(6/(7+w))$ in $w=6/z-7\ge0$. Each expansion has 24 positive coefficients. Thus $P(t)\le(12/13)(t^{13/12}-1)$. Bernoulli's inequality at $t^{13/12}$ with exponent $12p/13\ge1$ gives
+\begin{equation}
+ t^p-1\ge (12p/13)(t^{13/12}-1)\ge pP(t).
+\end{equation}
+Summing proves Eq.~\eqref{eq:P}. If the sequence is nonconstant, some $u_i$ is nonzero, and both original targets are strict. Conversely, on a constant sequence each $r_i=1$.
+
+\textit{Attainment.}---More generally, if $1\le p\le q$, then $t^q-1\ge(q/p)(t^p-1)$. This proves upward closure of the set of universal exponents. The set contains $13/12$. For each fixed cycle the power sum is continuous in the exponent on $[1,\infty)$, including when some $r_i=0$. Taking a limit from the right shows that the infimum belongs to the set.
+
+\textit{A necessary bound.}---We adapt the rising and falling geometric blocks used in the classical Shapiro problem~\cite{drinfeld,sadov}. The switches have bounded cost. This lets us compare two rates of change on cycles of increasing length.
+
+Fix positive integers $k,j$ and positive reals $T,d$ with $Td^k=1$. Concatenate two lists in the order shown,
+\begin{align}
+ &(1,0,T,0,\ldots,T^j,0),\nonumber\\
+ &(T^j,T^jd,\ldots,T^jd^{kj+1}).
+\end{align}
+The first list consists of the pairs $(T^i,0)$ for $0\le i\le j$. The second ends in $1,d$. Reading cyclically, we have $n=(2+k)j+4$ and
+\begin{align}
+ S_p&=j\left[\left(\frac2T\right)^p+
+ k\left(\frac{2}{d+d^2}\right)^p\right]+B_p(d),\label{eq:cost}\\
+ B_p(d)&=2^p+\left(\frac{2}{1+d}\right)^p+(2d)^p .
+\end{align}
+Indeed, the first $j$ pairs give ratios $2/T,0$, and the first $kj$ entries of the second list give $2/(d+d^2)$. The last pair of each list gives ratios $2,0$ and $2/(1+d),2d$, respectively. This accounts for the wraparound.
+
+Suppose $p\ge1$ works for all cycles. Divide $S_p\ge n$ by $j$ and let $j$ tend to infinity with $k,T,d$ fixed. It follows that
+\begin{equation}
+  2+k\le (2/T)^p+k[2/(d+d^2)]^p .
+\end{equation}
+For $z>0$ set $T=e^z$, $d=e^{-z/k}$. Write
+\begin{equation}
+ h(w)=[2/(e^{-w}+e^{-2w})]^p .
+\end{equation}
+Since $h(0)=1$ and $h'(0)=3p/2$, the term $k[h(z/k)-1]$ tends to $3pz/2$ as $k$ tends to infinity. We conclude that
+\begin{equation}
+ 2\le (2e^{-z})^p+3pz/2 .
+\end{equation}
+The right side is minimized at $z=\log 2-\log(3/2)/p>0$, where the first term equals $3/2$. Rearranging gives the lower endpoint of Eq.~\eqref{eq:interval}. It exceeds $17/16$ because
+\begin{equation}
+ \log(3/2)+17\log(4/3)\le U(3/2)+17U(4/3)<16/3 .
+\end{equation}
+
+\textit{An explicit violation.}---Choose $d=200/201$, $T=(201/200)^{62}$, $k=62$, $j=1000$. The period is $64\,004$. Table~\ref{tab:caps} gives a rational check at $p=17/16$. Each row needs only the integer comparison obtained by clearing denominators in $r^{17}<(b/10^7)^{16}$.
+
+\medskip
+\noindent\begin{minipage}{\columnwidth}
+\small\captionof{table}{Counts of the positive ratios and strict upper bounds $b/10^7$ on their $17/16$ powers. The other 1001 ratios are zero.}
+\label{tab:caps}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\hline\hline
+Ratio $r$& Count & $b$\\\hline
+$2/T$&1000&15\,036\,788\\
+$2/(d+d^2)$&62\,000&10\,079\,773\\
+$2$&1&20\,885\,476\\
+$2/(1+d)$&1&10\,026\,499\\
+$2d$&1&20\,775\,091\\
+\hline\hline\end{tabular*}
+\end{minipage}
+\medskip
+
+Multiplying by the counts and summing gives
+\begin{equation}
+ S_{17/16}<64\,003.4401066<64\,003.45<64\,004 .
+\end{equation}
+The geometric form avoids storing the large entries. Scaling each triple by its largest entry preserves its ratio. For instance, a triple in the interior of the second block reduces to $(1,d,d^2)$ regardless of its position.
+
+\textit{Scope.}---The finite example tests the target $n$. It does not refute Daykin's conjecture (11). The two limits in the necessary bound also have distinct roles. Sending $j$ to infinity removes the cost of the switches. Sending $k$ to infinity makes the return along the dense block arbitrarily slow. The derivative at zero then determines the cost per unit logarithmic displacement. Thus the same family yields an obstruction for every $1\le p<(\log(3/2)+1/3)/\log 2$.
+
+The width of the interval in Eq.~\eqref{eq:interval} is about $0.01747$. The proof of the upper endpoint uses a fixed cubic correction and one rational approximation to the power function. It gives no optimality result for that choice. The exact value of $p_*$ and the best stability constants remain undetermined here.
+
+\textit{Reproducibility.}---The \href{https://github.com/HappyAny/daykin-log-shapiro}{project repository} contains the Lean proofs, the coefficient table and a separate Python check. Lean verifies the stability estimates, equality at the original targets, the interval, attainment and the finite counterexample. All 29 axiom reports contain only the standard axioms of Lean. The Python check regenerates the coefficients and enumerates every window of the example using exact arithmetic. This AI-assisted note has not undergone peer review. We make no claim of priority.
+
+\begin{thebibliography}{9}
+\bibitem{daykin} D. E. Daykin, \href{https://doi.org/10.1017/S0013091500026985}{Proc. Edinburgh Math. Soc. \textbf{17}, 257 (1971)}, pp.~258--259.
+\bibitem{drinfeld} V. G. Drinfel'd, \href{https://doi.org/10.1007/BF01316982}{Math. Notes \textbf{9}, 68 (1971)}.
+\bibitem{diananda} P. H. Diananda, \href{https://sgmathsociety.org/smsmedley/Vol-05-3/Inequalities\%20for\%20some\%20cyclic\%20sums(PH\%20Diananda).pdf}{Math. Medley \textbf{5}, 171 (1977)}, pp.~173--174.
+\bibitem{gl} E. K. Godunova and V. I. Levin, \href{https://doi.org/10.1007/BF01147447}{Math. Notes \textbf{14}, 735 (1973)}, Theorem 3.
+\bibitem{ck} A. Czarnecki and G. Kici\'nski, \href{https://arxiv.org/abs/2004.08882}{arXiv:2004.08882} (2020), Proposition 3.4.
+\bibitem{sadov} S. Sadov, \href{https://arxiv.org/abs/1509.01578}{arXiv:1509.01578} (2015), p.~9.
+\end{thebibliography}
+\end{document}

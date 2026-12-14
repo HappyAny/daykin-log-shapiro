@@ -1,0 +1,70 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Scalar.lean
+'LogShapiro.log_le_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.entropy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Certificate.lean
+'LogShapiro.numerator_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.powerNumerator_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalBound.lean
+'LogShapiro.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogShapiro.lean
+'LogShapiro.minor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.entropy_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.daykin10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.energy_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.daykin10_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerScalar.lean
+'LogShapiro.base_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Power.lean
+'LogShapiro.Power.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.Power.minor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.power_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.power_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tangent.lean
+'LogShapiro.slope_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.lower_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.bound_of_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Blocks.lean
+'LogShapiro.Blocks.Walk.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.Blocks.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.Blocks.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Threshold.lean
+'LogShapiro.required_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.fails_seventeen_sixteenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.threshold_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Example.lean
+'LogShapiro.example_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogShapiro.finite_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 29 axiom reports match the expected set.
+
+Scalar identities and both degree-23 expansions passed.
+L abc    36 nonzero   min      76
+L acb    42 nonzero   min       3
+L bacYY  42 nonzero   min      60
+L bacYZ  42 nonzero   min     168
+L bacZ   36 nonzero   min      61
+L bca    39 nonzero   min      60
+L cabY   42 nonzero   min    2104
+L cabZY  42 nonzero   min    8352
+L cabZZ  42 nonzero   min       3
+L cba    39 nonzero   min     222
+P abc    36 nonzero   min    7103
+P acbY   42 nonzero   min   60912
+P acbZY  42 nonzero   min 1445376
+P acbZZ  42 nonzero   min       5
+P bacYYY 42 nonzero   min    1989
+P bacYYZ 42 nonzero   min  207144
+P bacYZ  42 nonzero   min   30688
+P bacZ   36 nonzero   min    4751
+P bca    39 nonzero   min    1989
+P cabY   42 nonzero   min  190320
+P cabZY  42 nonzero   min  695808
+P cabZZY 42 nonzero   min  667776
+P cabZZZ 42 nonzero   min      15
+P cba    39 nonzero   min   17820
+Power witness: 64004 windows, 6 distinct ratios.
+The sum at p=17/16 is strictly below 320017200533/5000000 < 64004.
+PASS: 1080 coefficient slots and the complete finite cycle.
